@@ -1,0 +1,117 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "1faab9d6-70a0-491f-8dc4-18d1578f6dca",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "6db5ddf5-ea9b-43c2-baa4-086d1ecd367f",
+      "name": "Webhook",
+      "webhookId": "1faab9d6-70a0-491f-8dc4-18d1578f6dca"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "477c220f-4044-42cb-9c9b-457913415467",
+      "name": "Execute a SQL query"
+    },
+    {
+      "parameters": {
+        "language": "pythonNative",
+        "pythonCode": "# Loop over input items and add a new field called 'my_new_field' to the JSON of each one\nfor item in _items:\n  item[\"json\"][\"my_new_field\"] = 1\nreturn _items"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "f7797cb8-1933-48c7-8316-99d06529b91d",
+      "name": "Code in Python"
+    },
+    {
+      "parameters": {
+        "resource": "activityNotification",
+        "recipientId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftTeams",
+      "typeVersion": 2,
+      "position": [
+        672,
+        0
+      ],
+      "id": "c2ff2150-f435-4263-b36f-9af84f5da471",
+      "name": "Send an activity notification",
+      "webhookId": "49d9a0c1-a393-4eca-93a0-605c4c9a8322"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Code in Python",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in Python": {
+      "main": [
+        [
+          {
+            "node": "Execute a SQL query",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query": {
+      "main": [
+        [
+          {
+            "node": "Send an activity notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "51f17cbd-b192-4b4d-b89d-43fbc39de3fe",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3d5bc282e4b78f5a4dbf6145043559180a1311963ed123e51ceb1019821fa792"
+  },
+  "nodeGroups": [],
+  "id": "u7YLvNYpasDsKEuT",
+  "tags": []
+}
